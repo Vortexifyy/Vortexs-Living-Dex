@@ -260,7 +260,7 @@ const std::vector<Setting>& SettingsList()
         { "level_cap", "LEVEL CAP", onOff, "0",
           "NO POKEMON GOES PAST THE TOP LEVEL OF THE NEXT GYM LEADER'S TEAM, AND WITH ALL EIGHT BADGES THE CHAMPION'S. THE ORIGINAL GAMES ONLY." },
         { "shiny_odds", "SHINY ODDS",
-          { { "8192", "NORMAL" }, { "4096", "1 IN 4096" }, { "1024", "1 IN 1024" }, { "512", "1 IN 512" }, { "128", "1 IN 128" } }, "8192",
+          { { "8192", "NORMAL" }, { "4096", "1 IN 4096" }, { "1024", "1 IN 1024" }, { "512", "1 IN 512" }, { "128", "1 IN 128" }, { "64", "1 IN 64" }, { "1", "GUARANTEED (1 IN 1)" } }, "8192",
           "HOW OFTEN A WILD POKEMON TURNS UP SHINY. NORMAL IS THE GAME'S OWN 1 IN 8192. POKEMON ALREADY CAUGHT DON'T CHANGE, "
           "AND ONE CAUGHT SHINY STAYS SHINY WITH THIS BACK AT NORMAL. RUBY, SAPPHIRE, EMERALD, FIRERED AND LEAFGREEN." },
         { "gba_start", "START BUTTON", { { "start", "GBA START" }, { "menu", "PAUSE MENU" } }, "start",
