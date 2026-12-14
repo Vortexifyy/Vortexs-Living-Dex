@@ -1184,6 +1184,18 @@ struct App
             const int want = (int)std::max(0.0, (target * 1.5 - queued) / 4);
             n = queue ? (size_t)ffAudio.PullFrames(audioTmp.data(), std::min(want, (int)(audioTmp.size() / 2)), have.freq) : 0;
         }
+        // Keep the SDL device fed through brief gaps in the GBA audio stream (for example,
+        // between music tracks). An empty/short resampler output otherwise drains the device
+        // queue and produces an audible tick before the next track begins.
+        if (!ff && queue)
+        {
+            const size_t frameSamples = (size_t)(have.freq / Fps + 0.5);
+            if (n < frameSamples)
+            {
+                std::fill(audioTmp.begin() + n * 2, audioTmp.begin() + frameSamples * 2, 0);
+                n = frameSamples;
+            }
+        }
         const double room = std::max(frameBytes * 10, target * 3);
         if (queue && n && queued < room)
         {
